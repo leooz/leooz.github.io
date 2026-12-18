@@ -14,6 +14,14 @@ hero:
       link: /bijoux/
 
 features:
+  - icon: 🎃
+    title: HMF
+    details: La scène et les lumières du Halloween Music Festival, un festival techno à Lille.
+    link: /hmf/
+  - icon: 💡
+    title: Atelier Blue Data
+    details: Des décors et des lumières pour des festivals, des soirées, des salons.
+    link: /atelier-blue-data/
   - icon:  
         src: /logo/logo-partipark.png  # Remplace par le chemin vers le logo du projet
     title: PartiPark
