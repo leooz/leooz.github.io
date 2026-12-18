@@ -1,110 +1,32 @@
 ---
 title: "Diacter"
-description: "Une application pour l'apprentissage et la certification du français"
+description: "Des dictées générées par IA pour bosser son français"
+date: 2023-08-22
+registre: tech
+tags: [web, nextjs, ia]
+aside: false
 ---
 
 # Diacter
 
-> **Diacter** est une application web (avec un potentiel de développement mobile) dédiée à l'apprentissage et à la certification du français. Son objectif est de concurrencer des solutions comme le **Projet Voltaire**, tout en offrant des outils innovants basés sur l'**IA** pour améliorer les compétences linguistiques de manière personnalisée.
+Diacter, c'est un site pour bosser son français, un peu dans l'idée du Projet Voltaire. Sauf que là, c'est une IA qui écrit les exercices.
 
----
+J'ai codé presque tout pendant l'été 2023, en gros de fin juin à fin août.
 
-## 🎯 Objectifs
+## Comment ça marche
 
-L'objectif principal de **Diacter** est d'accompagner les utilisateurs dans leur progression en français à travers des **dictées personnalisées** et des **exercices de correction de phrases**. Ces outils sont alimentés par une IA qui s'adapte au niveau de chaque utilisateur, assurant ainsi un suivi et des exercices sur mesure.
+Il y a deux parties : les dictées et les exercices.
 
-::: info Remarque
-La première version (V0) se concentre sur la mise en place d'un outil de génération de dictées fonctionnel. Des fonctionnalités supplémentaires seront ajoutées dans les futures versions.
-:::
+Pour une dictée, tu choisis ton niveau. GPT écrit un texte, Azure le lit à voix haute, et toi tu tapes ce que tu entends. Le site compare avec l'original et te donne un score. À partir de 70 % de mots justes, c'est bon.
 
-### ⚙️ **Fonctionnalités principales**
+Pour les exercices, GPT génère des questions et leur correction.
 
-- **📝 Génération de dictées par IA** : L'application utilise une IA pour générer des dictées adaptées au niveau de l'utilisateur, lues par une IA de synthèse vocale (TTS).
-- **🔍 Exercices de correction de phrases** : Inspiré du **Projet Voltaire**, les utilisateurs doivent identifier et corriger des erreurs dans des phrases générées par l'IA.
-- **📈 Suivi personnalisé** : Une IA analyse les performances de l'utilisateur et ajuste les exercices pour une progression optimale.
-- **💳 Système de crédits** : Les utilisateurs obtiennent des crédits pour générer des dictées et peuvent les recharger via un système de paiement. Un certain nombre de crédits est attribué régulièrement (hebdomadaire ou mensuel).
-- **🎓 Support de classe et d'entreprise (futur)** : Gestion de groupes pour les écoles et entreprises souhaitant améliorer le niveau de français de leurs membres.
+Chaque génération coûte des crédits, qui s'achètent avec Stripe. Le site est en Next.js 13, avec Prisma derrière. Je suis parti du code de Breadit, un tuto, et j'ai viré ce qui ne servait pas.
 
----
+## Ce qui a coincé
 
-## 🔧 Technologies Utilisées
+Générer le texte puis l'audio, ça passait mal avec les edge functions. Du coup j'ai mis une file d'attente avec Redis : le site lance la dictée, puis demande régulièrement si elle est prête.
 
-Ce projet est construit avec des technologies modernes pour garantir une expérience utilisateur rapide, responsive et scalable :
+L'autre galère, c'était de récupérer une réponse propre de GPT pour les exercices. Au début je découpais son texte, et c'était pas fiable. J'ai fini par lui demander du JSON.
 
-| **Technologie**                                      | **Description**                                                               |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [**Next.js 13**](https://nextjs.org/docs)            | Framework React pour le frontend et le backend avec une architecture moderne. |
-| [**TailwindCSS**](https://tailwindcss.com/docs)      | Framework CSS pour une conception rapide et flexible.                         |
-| [**LucideReact**](https://lucide.dev/icons/outdent)  | Ensemble d'icônes réactif pour améliorer l'interface utilisateur.             |
-| [**Shadcn UI**](https://ui.shadcn.com/docs)          | Composants d'interface utilisateur modernes et flexibles pour React.          |
-
----
-
-## 📌 Inspirations
-
-Le développement de **Diacter** s'est inspiré de plusieurs plateformes et outils :
-
-- **[Monkeytype](https://codepen.io/Miodec/pen/wvaQQRR/)** : Pour l'interactivité et l'interface utilisateur.
-- **[Projet Voltaire](https://www.projet-voltaire.fr/offres/particuliers/?goto=test-gratuit)** : Source d'inspiration pour les exercices de correction et d'apprentissage personnalisés.
-- **[Dictaly](https://www.dictaly.com/)** : Un outil de dictées interactives, offrant une perspective intéressante sur les exercices linguistiques.
-- **Tutoriels Utilisés** : [Breadit](https://www.youtube.com/watch?v=mSUKMfmLAt0), [Skateshop](https://github.com/sadmann7/skateshop/blob/main/src/components/layouts/main-nav.tsx).
-
----
-
-## 🛠️ Avancement des Tâches
-
-Voici un aperçu du statut actuel des tâches pour **Diacter** :
-
-### 🎯 **Dictée**
-- ✅ Design
-- ✅ IA pour la génération de texte
-- ✅ Synthèse vocale (TTS)
-
-### 🎯 **Exercice**
-- ✅ IA pour la génération de texte
-- ✅ Synthèse vocale (TTS)
-- ✅ Quiz et types de questions
-- ✅ Pulling des résultats
-
-### 🎯 **Pages**
-- ✅ Login / Sign Up
-- ✅ Dictée
-- ✅ Exercices
-- ✅ Profil
-- ⬜ Paramètres
-
----
-
-## ⚙️ Refactor & Optimisations
-
-Nous prévoyons plusieurs ajustements et optimisations dans la version V0, notamment :
-
-- ⬜ Choisir les liens importants sur la landing page.
-- ⬜ Transition vers un système d'abonnement pour les paiements.
-- ⬜ Réécrire les textes du site pour améliorer la clarté.
-- ⬜ Vérifier la cohérence du style sur toutes les pages :
-  - Profil
-  - Choix de dictée
-  - Exercice
-- ⬜ Ajouter des **tooltips** ou un tutoriel pour guider l'utilisateur lors de sa première dictée/exercice.
-
----
-
-## 🔮 Fonctionnalités Futures
-
-**Diacter** est un projet en évolution constante. Voici quelques fonctionnalités prévues pour les versions futures :
-
-::: tip Fonctionnalités à venir
-- **Gestion de groupe** : Support pour les enseignants ou entreprises souhaitant gérer des groupes d'apprenants.
-- **Système de paiement amélioré** : Passage à un système d'abonnement pour simplifier la gestion des crédits.
-- **Mobile App** : Extension vers une version mobile pour plus de flexibilité.
-:::
-
----
-
-## 🎓 Conclusion
-
-Avec **Diacter**, nous visons à offrir une solution complète et personnalisée pour l'apprentissage et la certification du français, tout en utilisant les dernières avancées en matière d'IA. La première version (V0) mettra l'accent sur la génération de dictées automatisées, avec pour objectif une évolution continue vers une plateforme d'apprentissage enrichie.
-
-> **Prochaines étapes** : Améliorer l'expérience utilisateur avec des tutoriels interactifs, finaliser le système de paiement et étendre le support aux groupes/classes.
-
+Et il a fallu que la voix dise la ponctuation, sinon pour une dictée c'est pas terrible.

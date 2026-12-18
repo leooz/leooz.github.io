@@ -8,13 +8,9 @@ export default defineConfig({
   // Pages encore au stade de modèle : gardées dans le repo mais pas publiées.
   // Pour publier un projet : remplir sa page, la retirer d'ici et remettre son lien dans index.md.
   srcExclude: [
-    'partipark/**',
+    '*/{technologies,challenges,fonctionnalites,apprentissages}.md',
     'ppcc/**',
     'projet-mod-3d/**',
-    'reddit-tiktok-story/**',
-    'vinted-discord-bot/**',
-    'iot-games/**',
-    'diacter/{challenges,fonctionnalites,apprentissages}.md',
     'api-examples.md',
     'markdown-examples.md'
   ],
@@ -22,13 +18,6 @@ export default defineConfig({
     logo: '/logo/leooz.png',
     // https://vitepress.dev/reference/default-theme-config
     nav: [],
-
-    sidebar: {
-      '/diacter/': [
-        { text: 'Introduction', link: '/diacter/' },
-        { text: 'Technologies utilisées', link: '/diacter/technologies' }
-      ]
-    },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/leooz' },
