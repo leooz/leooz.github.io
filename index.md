@@ -59,6 +59,10 @@ features:
     title: IoT Games
     details: Création d'un mini-jeu de tir à l'arc avec une manette ESP32, utilisant un capteur de distance et le protocole MQTT pour la communication.
     link: /iot-games/
+  - icon: 💍
+    title: Bijoux
+    details: Les bagues que je fais de temps en temps.
+    link: /bijoux/
 ---
 
 <!---->
